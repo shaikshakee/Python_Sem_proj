@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #f1f5f9;
+  color: #1d1d1f;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* macOS Frosted Glass Desktop Wallpaper */
+.mac-desktop {
+  background: radial-gradient(circle at 20% 20%, #e0f2fe 0%, #f0fdfa 35%, #f8fafc 70%, #f1f5f9 100%);
+  min-height: 100vh;
+}
+
+.dark .mac-desktop {
+  background: radial-gradient(circle at 20% 20%, #0f172a 0%, #090d16 50%, #020617 100%);
+  color: #f8fafc;
+}
+
+/* macOS Frosted Glass Acrylic Components */
+.mac-glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.dark .mac-glass-panel {
+  background: rgba(15, 23, 42, 0.80);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ================================================
+   SPECTACULAR HEALTHMIND LOADING ANIMATION
+   ================================================ */
+
+/* Splash screen overlay */
+.hm-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Animated gradient background behind splash */
+.hm-splash-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(13,148,136,0.10) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 50% at 85% 80%, rgba(99,102,241,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 10% 90%, rgba(6,182,212,0.07) 0%, transparent 60%);
+  animation: splashBgPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes splashBgPulse {
+  0%   { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* Orbiting rings around the logo */
+.hm-orbit-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hm-orbit-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  animation: orbitSpin linear infinite;
+}
+.hm-orbit-ring-1 {
+  width: 130px;
+  height: 130px;
+  border-top-color: rgba(13,148,136,0.6);
+  border-right-color: rgba(13,148,136,0.2);
+  animation-duration: 2.8s;
+}
+.hm-orbit-ring-2 {
+  width: 155px;
+  height: 155px;
+  border-bottom-color: rgba(6,182,212,0.5);
+  border-left-color: rgba(6,182,212,0.15);
+  animation-duration: 4.2s;
+  animation-direction: reverse;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Main logo icon */
+.hm-logo-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0d9488 0%, #06b6d4 50%, #3b82f6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(13,148,136,0.35), 0 8px 20px rgba(6,182,212,0.2);
+  animation: logoFloat 2.5s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes logoFloat {
+  0%   { transform: translateY(0px) scale(1);    box-shadow: 0 20px 60px rgba(13,148,136,0.35), 0 8px 20px rgba(6,182,212,0.2); }
+  100% { transform: translateY(-8px) scale(1.03); box-shadow: 0 30px 80px rgba(13,148,136,0.45), 0 15px 30px rgba(6,182,212,0.3); }
+}
+
+/* ECG heartbeat line under the logo */
+.hm-ecg-line {
+  width: 200px;
+  height: 40px;
+  margin-top: 8px;
+}
+
+/* Brand name letter-by-letter fade-in */
+.hm-brand-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #111827;
+  margin-top: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.hm-brand-health {
+  color: #0d9488;
+}
+
+.hm-brand-letter {
+  display: inline-block;
+  animation: letterDrop 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes letterDrop {
+  from { opacity: 0; transform: translateY(-20px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+
+.hm-tagline {
+  font-size: 0.78rem;
+  color: #6b7280;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 6px;
+  animation: taglineFade 0.8s 1.2s ease both;
+}
+
+@keyframes taglineFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Loading progress bar */
+.hm-progress-track {
+  width: 220px;
+  height: 3px;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.hm-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0d9488, #06b6d4, #3b82f6);
+  border-radius: 9999px;
+  animation: progressFill 2.2s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+@keyframes progressFill {
+  0%   { width: 0%; }
+  40%  { width: 55%; }
+  70%  { width: 78%; }
+  90%  { width: 92%; }
+  100% { width: 100%; }
+}
+
+/* Status check items */
+.hm-status-items {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 72px;
+}
+
+.hm-status-item {
+  font-size: 0.72rem;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: statusAppear 0.35s ease both;
+}
+
+@keyframes statusAppear {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.hm-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16,185,129,0.4);
+  animation: statusDotPing 1s ease infinite;
+}
+
+@keyframes statusDotPing {
+  0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+  70%  { box-shadow: 0 0 0 5px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+
+/* Particle dots floating in splash background */
+.hm-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(13,148,136,0.5), transparent);
+  animation: particleFloat linear infinite;
+  pointer-events: none;
+}
+
+@keyframes particleFloat {
+  0%   { transform: translateY(0) scale(1); opacity: 0.7; }
+  50%  { opacity: 0.3; }
+  100% { transform: translateY(-120px) scale(0.5); opacity: 0; }
+}
+
+/* Splash exit transition */
+.hm-splash-exit {
+  animation: splashExit 0.7s cubic-bezier(0.4,0,1,1) forwards;
+}
+
+@keyframes splashExit {
+  0%   { opacity: 1; transform: scale(1); filter: blur(0); }
+  60%  { opacity: 0.5; transform: scale(1.04); filter: blur(2px); }
+  100% { opacity: 0; transform: scale(1.08); filter: blur(8px); pointer-events: none; }
+}
+
+/* ================================================
+   macOS WINDOW ANIMATIONS
+   ================================================ */
+
+.mac-window-open {
+  animation: macGenieOpen 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mac-window-close {
+  animation: macGenieClose 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+.mac-tab-content {
+  animation: macTabFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes macGenieOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) translateY(100px);
+    filter: blur(10px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-4px);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes macGenieClose {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.35) translateY(100px);
+    filter: blur(10px);
+  }
+}
+
+@keyframes macTabFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes applePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.35), 0 8px 10px -6px rgba(13, 148, 136, 0.2);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 20px 35px -5px rgba(13, 148, 136, 0.5), 0 12px 15px -6px rgba(6, 182, 212, 0.35);
+  }
+}
+
+.mac-dock-pulse {
+  animation: applePulse 2s infinite ease-in-out;
+}
+
+/* macOS Traffic Light Buttons */
+.traffic-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.traffic-btn-close {
+  background-color: #ff5f56;
+  border: 1px solid #e0443e;
+}
+
+.traffic-btn-min {
+  background-color: #ffbd2e;
+  border: 1px solid #dea123;
+}
+
+.traffic-btn-max {
+  background-color: #27c93f;
+  border: 1px solid #1aab29;
+}
+
+/* Custom polished scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
